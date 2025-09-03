@@ -35,12 +35,6 @@ Tech Stack:
 
 🌐 Next.js → Web-based telemedicine platform
 
-⚙️ Django → Backend services & APIs
-
-🧠 TensorFlow → AI-driven analysis of emotional cues & behavior
-
-⌚ Wearable integration → Biofeedback & neurofeedback
-
 2. Localized VR Therapy
 
 Custom-built Kenyan-specific VR therapy scenarios.
