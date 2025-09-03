@@ -58,7 +58,7 @@ The need is urgent: survivors and witnesses of traumatic events face PTSD, anxie
 
 1. Clone the repo:
 ```bash
-git clone https://github.com/your-username/teletherapy.git
+git clone https://github.com/KodeckJames/Teletherapy.git
 cd teletherapy
 ```
 
