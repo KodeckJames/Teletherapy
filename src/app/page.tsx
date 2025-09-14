@@ -1,8 +1,7 @@
+import { HeroHeader } from '@/components/header'
 
 export default function Home() {
-  return (
-    <div className=" flex min-h-screen justify-center items-center">
-      Hello Good People!
-   </div>
-  );
+  return <>
+    <HeroHeader/>
+  </>
 }
