@@ -144,7 +144,7 @@ export default function HeroSection() {
                     <Button
                       asChild
                       size="lg"
-                      className="rounded-xl px-5 text-base"
+                      className="rounded-xl p-7 text-base"
                     >
                       <Link href="#link">
                         <span className="text-nowrap">Start Therapy</span>
