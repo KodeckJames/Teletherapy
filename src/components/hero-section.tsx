@@ -1,10 +1,10 @@
 import React from 'react'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
-import { Button } from '@/components/ui/button'
 import { TextEffect } from '@/components/ui/text-effect'
 import { AnimatedGroup } from '@/components/ui/animated-group'
 import { HeroHeader } from './header'
+import { RainbowButton } from './ui/rainbow-button'
 
 const transitionVariants = {
   item: {
@@ -137,20 +137,9 @@ export default function HeroSection() {
                   }}
                   className="mt-8 max-md:mt-12 flex flex-col items-center justify-center gap-2 md:flex-row"
                 >
-                  <div
-                    key={1}
-                    className="bg-foreground/10 rounded-[calc(var(--radius-xl)+0.125rem)] border p-0.5"
-                  >
-                    <Button
-                      asChild
-                      size="lg"
-                      className="rounded-xl p-7 text-base"
-                    >
-                      <Link href="#link">
-                        <span className="text-nowrap">Start Therapy</span>
-                      </Link>
-                    </Button>
-                  </div>
+                  <RainbowButton className=" border-primary bg-primary p-7 text-lg rounded-xl">
+                    Start Therapy
+                  </RainbowButton>
                 </AnimatedGroup>
               </div>
             </div>
