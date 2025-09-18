@@ -1,7 +1,9 @@
-import React from 'react'
+import SidebarComponent from "@/components/homeSidebar"
 
 export default function HomePage() {
   return (
-    <div className=' min-h-screen flex justify-center items-center'>Hello, Patients!</div>
+      <>
+         <SidebarComponent/> 
+    </>
   )
 }
