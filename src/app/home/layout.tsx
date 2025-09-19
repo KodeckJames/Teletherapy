@@ -13,6 +13,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { AnimatedThemeToggler } from '@/components/magicui/animated-theme-toggler'
+import { UserButton } from '@clerk/nextjs'
 
 export default function DashboardLayout({
   children,
@@ -78,23 +79,9 @@ export default function DashboardLayout({
               ))}
             </div>
           </div>
-          <div className=' flex flex-col items-start justify-center'>
+          <div className=' flex flex-col items-start justify-center gap-4 pb-8'>
             <AnimatedThemeToggler />
-            <SidebarLink
-              link={{
-                label: 'Profile',
-                href: '/home/profile',
-                icon: (
-                  <Image
-                    src="/images/jj.png"
-                    className="shrink-0 rounded-full"
-                    width={30}
-                    height={30}
-                    alt="Avatar"
-                  />
-                ),
-              }}
-            />
+            <UserButton/>
           </div>
         </SidebarBody>
       </Sidebar>

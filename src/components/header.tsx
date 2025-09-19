@@ -6,6 +6,14 @@ import React from 'react'
 import { cn } from '@/lib/utils'
 import Image from 'next/image'
 import { AnimatedThemeToggler } from './magicui/animated-theme-toggler'
+import {
+  SignedOut,
+  SignInButton,
+  SignUpButton,
+  SignedIn,
+  SignOutButton,
+  UserButton,
+} from '@clerk/nextjs'
 
 const menuItems = [
   { name: 'About', href: '#about' },
@@ -55,7 +63,7 @@ export const HeroHeader = () => {
                 <h1>Teletherapy</h1>
               </Link>
               <div className=" flex gap-6">
-                <AnimatedThemeToggler className='lg:hidden' />
+                <AnimatedThemeToggler className="lg:hidden" />
                 <button
                   onClick={() => setMenuState(!menuState)}
                   aria-label={menuState == true ? 'Close Menu' : 'Open Menu'}
@@ -99,34 +107,43 @@ export const HeroHeader = () => {
               <div className="flex w-full flex-col space-y-3 sm:flex-row sm:gap-3 sm:space-y-0 md:w-fit">
                 <AnimatedThemeToggler />
 
-                <Button
-                  asChild
-                  variant="outline"
-                  size="sm"
-                  className={cn(isScrolled && 'lg:hidden')}
-                >
-                  <Link href="#">
-                    <span>Login</span>
-                  </Link>
-                </Button>
-                <Button
-                  asChild
-                  size="sm"
-                  className={cn(isScrolled && 'lg:hidden')}
-                >
-                  <Link href="#">
-                    <span>Sign Up</span>
-                  </Link>
-                </Button>
-                <Button
-                  asChild
-                  size="sm"
-                  className={cn(isScrolled ? 'lg:inline-flex' : 'hidden')}
-                >
-                  <Link href="#">
-                    <span>Get Started</span>
-                  </Link>
-                </Button>
+                <SignedOut>
+                  <Button
+                    asChild
+                    variant="outline"
+                    size="sm"
+                    className={cn(isScrolled && 'lg:hidden', ' cursor-pointer')}
+                  >
+                    <SignInButton mode="modal" />
+                  </Button>
+                  <Button
+                    asChild
+                    size="sm"
+                    className={cn(isScrolled && 'lg:hidden', 'cursor-pointer')}
+                  >
+                    <SignUpButton mode="modal" />
+                  </Button>
+                  <Button
+                    asChild
+                    size="sm"
+                    className={cn(
+                      isScrolled ? 'lg:inline-flex cursor-pointer' : 'hidden'
+                    )}
+                  >
+                    <SignInButton />
+                  </Button>
+                </SignedOut>
+                <SignedIn>
+                  <Button
+                    asChild
+                    variant="outline"
+                    size="sm"
+                    className="cursor-pointer"
+                  >
+                    <SignOutButton />
+                  </Button>
+                    <UserButton />
+                </SignedIn>
               </div>
             </div>
           </div>
