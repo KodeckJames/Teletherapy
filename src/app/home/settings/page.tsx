@@ -2,6 +2,6 @@ import React from 'react'
 
 export default function SettingsPage() {
   return (
-    <div>SettingsPage</div>
+    <div className=' flex justify-center items-center min-h-screen'>SettingsPage</div>
   )
 }

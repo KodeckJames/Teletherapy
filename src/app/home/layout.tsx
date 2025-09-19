@@ -12,6 +12,7 @@ import { cn } from '@/lib/utils'
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { AnimatedThemeToggler } from '@/components/magicui/animated-theme-toggler'
 
 export default function DashboardLayout({
   children,
@@ -55,7 +56,7 @@ export default function DashboardLayout({
   return (
     <div
       className={cn(
-        'mx-auto flex w-full max-w-7xl flex-1 flex-col overflow-hidden border border-neutral-200 bg-gray-100 md:flex-row dark:border-neutral-700 dark:bg-neutral-800',
+        'mx-auto flex w-full max-w-7xl flex-1 flex-col overflow-hidden border md:flex-row',
         'h-screen'
       )}
     >
@@ -68,9 +69,8 @@ export default function DashboardLayout({
                 <div
                   key={idx}
                   className={cn(
-                    'rounded-md transition-colors duration-200',
-                    pathname === link.href &&
-                      'bg-neutral-200 dark:bg-neutral-700'
+                    'rounded-md transition-colors hover:bg-accent duration-200',
+                    pathname === link.href && 'bg-primary'
                   )}
                 >
                   <SidebarLink link={link} />
@@ -78,7 +78,8 @@ export default function DashboardLayout({
               ))}
             </div>
           </div>
-          <div>
+          <div className=' flex flex-col items-start justify-center'>
+            <AnimatedThemeToggler />
             <SidebarLink
               link={{
                 label: 'Profile',
@@ -100,7 +101,7 @@ export default function DashboardLayout({
 
       {/* Main content area */}
       <div className="flex flex-1">
-        <div className="flex h-full w-full flex-1 flex-col gap-2 rounded-tl-2xl border border-neutral-200 bg-white p-2 md:p-10 dark:border-neutral-700 dark:bg-neutral-900">
+        <div className="flex h-full w-full flex-1 flex-col gap-2 rounded-l-2xl border p-2 md:p-10 ">
           {children}
         </div>
       </div>
