@@ -75,7 +75,7 @@ export function TypingAnimation({
     <MotionComponent
       ref={elementRef}
       className={cn(
-        "text-4xl leading-[5rem] font-bold tracking-[-0.02em]",
+        "text-4xl py-2 font-bold tracking-[-0.02em]",
         className
       )}
       {...props}
