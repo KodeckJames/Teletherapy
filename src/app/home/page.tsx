@@ -8,6 +8,11 @@ import { MagicCard } from '@/components/ui/magic-card'
 import Image from 'next/image'
 import { CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { useTheme } from 'next-themes'
+import Link from 'next/link'
+import { Video } from 'lucide-react'
+import { PhoneCall } from 'lucide-react'
+import { BotMessageSquare } from 'lucide-react'
+import { RainbowButton } from '@/components/ui/rainbow-button'
 
 const createConversation = async () => {
   const TAVUS_API_KEY = process.env.NEXT_PUBLIC_TAVUS_API_KEY
@@ -83,8 +88,8 @@ export default function DashboardPage() {
         as="p"
         className="text-center flex justify-center items-center text-balance text-lg pb-2"
       >
-        Connect with our AI therapists designed to understand, support, and guide
-        you through life&apos;s challenges
+        Connect with our AI therapists designed to understand, support, and
+        guide you through life&apos;s challenges
       </TextEffect>
       <div className=" grid grid-cols-2 gap-4">
         <MagicCard
@@ -179,6 +184,29 @@ export default function DashboardPage() {
             </CardDescription>
           </CardHeader>
         </MagicCard>
+      </div>
+      <div className=" flex gap-2 justify-around px-0.5 md:mt-4">
+        <Link
+          className=" grid place-items-center items-end bg-primary rounded-xl "
+          href={'/home/call'}
+        >
+          <PhoneCall className=" pt-0.5" />{' '}
+          <RainbowButton className=" rounded-xl cursor-pointer">Voice Call</RainbowButton>
+        </Link>
+        <Link
+          className=" grid place-items-center items-end bg-primary rounded-xl "
+          href={'/home/live'}
+        >
+          <Video />{' '}
+          <RainbowButton className=" rounded-xl cursor-pointer">Live Session</RainbowButton>
+        </Link>
+        <Link
+          className=" grid place-items-center items-end bg-primary rounded-xl "
+          href={'/home/chat'}
+        >
+          <BotMessageSquare className=" pt-0.5" />{' '}
+          <RainbowButton className=" rounded-xl cursor-pointer">Start Chat</RainbowButton>
+        </Link>
       </div>
       <Button onClick={joinConversation} disabled={isLoading}>
         {isLoading ? <LoaderOne /> : 'Hello'}
