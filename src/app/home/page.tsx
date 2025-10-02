@@ -188,24 +188,30 @@ export default function DashboardPage() {
       <div className=" flex gap-2 justify-around px-0.5 md:mt-4">
         <Link
           className=" grid place-items-center items-end bg-primary rounded-xl "
-          href={'/home/call'}
+          href={'/home/voice'}
         >
           <PhoneCall className=" pt-0.5" />{' '}
-          <RainbowButton className=" rounded-xl cursor-pointer">Voice Call</RainbowButton>
+          <RainbowButton className=" rounded-xl cursor-pointer">
+            Voice Call
+          </RainbowButton>
         </Link>
         <Link
           className=" grid place-items-center items-end bg-primary rounded-xl "
           href={'/home/live'}
         >
           <Video />{' '}
-          <RainbowButton className=" rounded-xl cursor-pointer">Live Session</RainbowButton>
+          <RainbowButton className=" rounded-xl cursor-pointer">
+            Live Session
+          </RainbowButton>
         </Link>
         <Link
           className=" grid place-items-center items-end bg-primary rounded-xl "
           href={'/home/chat'}
         >
           <BotMessageSquare className=" pt-0.5" />{' '}
-          <RainbowButton className=" rounded-xl cursor-pointer">Start Chat</RainbowButton>
+          <RainbowButton className=" rounded-xl cursor-pointer">
+            Start Chat
+          </RainbowButton>
         </Link>
       </div>
       <Button onClick={joinConversation} disabled={isLoading}>
