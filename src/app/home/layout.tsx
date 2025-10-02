@@ -2,11 +2,11 @@
 import React, { useState } from 'react'
 import { Sidebar, SidebarBody, SidebarLink } from '@/components/ui/sidebar'
 import {
-  IconSettings,
-  IconUserBolt,
-  IconUser,
-  IconHome,
-} from '@tabler/icons-react'
+  BotMessageSquare,
+  PhoneCall,
+  Video,
+  Home,
+} from 'lucide-react'
 import { motion } from 'motion/react'
 import { cn } from '@/lib/utils'
 import Image from 'next/image'
@@ -28,28 +28,28 @@ export default function DashboardLayout({
       label: 'Home',
       href: '/home',
       icon: (
-        <IconHome className="h-5 w-5 shrink-0 text-neutral-700 dark:text-neutral-200" />
+        <Home className="h-5 w-5 shrink-0 text-neutral-700 dark:text-neutral-200" />
       ),
     },
     {
-      label: 'Free Therapist',
-      href: '/home/free',
+      label: 'Live Session',
+      href: '/home/live',
       icon: (
-        <IconUser className="h-5 w-5 shrink-0 text-neutral-700 dark:text-neutral-200" />
+        <Video className="h-5 w-5 shrink-0 text-neutral-700 dark:text-neutral-200" />
       ),
     },
     {
-      label: 'Pro Therapist',
-      href: '/home/pro',
+      label: 'Voice Call',
+      href: '/home/voice',
       icon: (
-        <IconUserBolt className="h-5 w-5 shrink-0 text-neutral-700 dark:text-neutral-200" />
+        <PhoneCall className="h-5 w-5 shrink-0 text-neutral-700 dark:text-neutral-200" />
       ),
     },
     {
-      label: 'Settings',
-      href: '/home/settings',
+      label: 'Chat',
+      href: '/home/chat',
       icon: (
-        <IconSettings className="h-5 w-5 shrink-0 text-neutral-700 dark:text-neutral-200" />
+        <BotMessageSquare className="h-5 w-5 shrink-0 text-neutral-700 dark:text-neutral-200" />
       ),
     },
   ]
