@@ -10,6 +10,7 @@ import { Video } from 'lucide-react'
 import { PhoneCall } from 'lucide-react'
 import { BotMessageSquare } from 'lucide-react'
 import { RainbowButton } from '@/components/ui/rainbow-button'
+import { TextAnimate } from '@/components/ui/text-animate'
 
 export default function DashboardPage() {
   const { theme } = useTheme()
@@ -153,6 +154,21 @@ export default function DashboardPage() {
           </RainbowButton>
         </Link>
       </div>
+        <div className=" flex justify-center flex-col items-center">
+          <TypingAnimation className=" text-lg text-destructive">
+            Disclaimer!
+          </TypingAnimation>
+          <TextAnimate
+            animation="blurIn"
+            as={'p'}
+            className=" text-balance text-center text-sm"
+          >
+            While our AI therapists provide valuable support and guidance, they
+            are not a replacement for professional medical advice. If
+            you&apos;re experiencing a crisis, please contact emergency services
+            or a crisis hotline immediately.
+          </TextAnimate>
+        </div>
     </>
   )
 }
