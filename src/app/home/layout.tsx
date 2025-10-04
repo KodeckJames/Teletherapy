@@ -57,7 +57,7 @@ export default function DashboardLayout({
   return (
     <div
       className={cn(
-        'mx-auto flex w-full max-w-7xl flex-1 flex-col overflow-hidden border md:flex-row',
+        'mx-auto flex w-full max-w-7xl flex-1 flex-col md:flex-row',
         'h-screen'
       )}
     >
