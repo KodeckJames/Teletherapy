@@ -1,7 +1,9 @@
+import Sarah from "@/app/AIVideoComponents/sarah"
+
 export default function LiveSession() {
   return (
-    <div className=" min-h-screen flex justify-center items-center">
-      Hello, World!
+    <div className=" min-h-screen flex j">
+      <Sarah/>
     </div>
   )
 }
