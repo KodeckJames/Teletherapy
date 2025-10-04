@@ -2,6 +2,14 @@
 import { Button } from '@/components/ui/button'
 import { useState } from 'react'
 import { LoaderOne } from '@/components/ui/loader'
+import {
+  MinimalCard,
+  MinimalCardDescription,
+  MinimalCardTitle,
+} from '@/components/ui/minimal-card'
+import Image from 'next/image'
+import { ShineBorder } from '@/components/ui/shine-border'
+import Link from 'next/link'
 
 const createConversation = async () => {
   const TAVUS_API_KEY = process.env.NEXT_PUBLIC_TAVUS_API_KEY
@@ -64,9 +72,32 @@ export default function Sarah() {
 
   return (
     <>
-      <Button onClick={joinConversation} disabled={isLoading}>
-        {isLoading ? <LoaderOne /> : 'Hello'}
-      </Button>
+      <MinimalCard className=" relative p-2 ">
+        <ShineBorder shineColor={['#A07CFE', '#FE8FB5', '#FFBE7B']} />
+        <Image
+          alt="dust-aggregator"
+          src="/images/SarahAI.png"
+          width={50}
+          height={50}
+          quality={100}
+          className=" rounded-full"
+        />
+        <MinimalCardTitle>Sarah</MinimalCardTitle>
+        <MinimalCardDescription>
+          Sarah is your dedicated emotional well-being coach, here to listen,
+          support, and guide you with empathy. She helps you understand your
+          emotions, identify stress triggers, and develop healthier coping
+          mechanisms.
+        </MinimalCardDescription>
+        <Link
+          href={'https://dustaggregator.vercel.app/'}
+          target="_blank"
+          rel="noopener noreferrer"
+        ></Link>
+        <Button onClick={joinConversation} disabled={isLoading} className=' cursor-pointer'>
+          {isLoading ? <LoaderOne /> : 'Meet'}
+        </Button>
+      </MinimalCard>
     </>
   )
 }
