@@ -27,7 +27,7 @@ const createConversation = async () => {
     },
     body: JSON.stringify({
       replica_id: 'r6ae5b6efc9d',
-      persona_id: 'p3f5144a8ffe',
+      persona_id: 'p51b314ec711',
     }),
   }
 
@@ -82,9 +82,9 @@ export default function Sarah() {
           quality={100}
           className=" rounded-full"
         />
-        <MinimalCardTitle>Sarah</MinimalCardTitle>
+        <MinimalCardTitle>Kemunto</MinimalCardTitle>
         <MinimalCardDescription>
-          Sarah is your dedicated emotional well-being coach, here to listen,
+          Kemunto is your dedicated emotional well-being coach, here to listen,
           support, and guide you with empathy. She helps you understand your
           emotions, identify stress triggers, and develop healthier coping
           mechanisms.
@@ -94,7 +94,11 @@ export default function Sarah() {
           target="_blank"
           rel="noopener noreferrer"
         ></Link>
-        <Button onClick={joinConversation} disabled={isLoading} className=' cursor-pointer'>
+        <Button
+          onClick={joinConversation}
+          disabled={isLoading}
+          className=" cursor-pointer"
+        >
           {isLoading ? <LoaderOne /> : 'Meet'}
         </Button>
       </MinimalCard>
