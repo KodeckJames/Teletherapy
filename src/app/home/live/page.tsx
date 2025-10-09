@@ -7,7 +7,7 @@ import { TypingAnimation } from '@/components/ui/typing-animation'
 export default function LiveSession() {
   return (
     <div>
-      <TypingAnimation className=' flex justify-center'>Feel free to pour your heart out💓</TypingAnimation>
+      <TypingAnimation className=' flex justify-center max-sm:text-2xl'>Feel free to pour your heart out💓</TypingAnimation>
       <div className=' grid sm:grid-cols-2 gap-4 place-items-center items-center justify-center'>
         <Sarah />
         <Mwangi />
