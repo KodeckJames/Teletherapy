@@ -26,8 +26,8 @@ const createConversation = async () => {
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
-      replica_id: 'r6ae5b6efc9d',
-      persona_id: 'p51b314ec711',
+      replica_id: 'r62baeccd777',
+      persona_id: 'p8a406310077',
     }),
   }
 
@@ -84,10 +84,7 @@ export default function Kevin() {
         />
         <MinimalCardTitle>Kevin</MinimalCardTitle>
         <MinimalCardDescription>
-          Kevin is your dedicated emotional well-being coach, here to listen,
-          support, and guide you with empathy. She helps you understand your
-          emotions, identify stress triggers, and develop healthier coping
-          mechanisms.
+          Kevin is a patient and empathetic companion who supports you through emotional healing and resilience building. He helps you process difficult experiences, rebuild trust, and find strength within yourself — always at your own pace, in a safe and understanding space.
         </MinimalCardDescription>
         <Link
           href={'https://dustaggregator.vercel.app/'}
