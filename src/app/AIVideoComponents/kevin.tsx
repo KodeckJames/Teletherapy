@@ -76,7 +76,7 @@ export default function Kevin() {
         <ShineBorder shineColor={['#A07CFE', '#FE8FB5', '#FFBE7B']} />
         <Image
           alt="dust-aggregator"
-          src="/images/SarahAI.png"
+          src="/images/KevinAI.png"
           width={50}
           height={50}
           quality={100}
