@@ -26,8 +26,8 @@ const createConversation = async () => {
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
-      replica_id: 'r6ae5b6efc9d',
-      persona_id: 'p51b314ec711',
+      replica_id: 'r9d30b0e55ac',
+      persona_id: 'p83433ba7e4e',
     }),
   }
 
@@ -84,10 +84,7 @@ export default function Monica() {
         />
         <MinimalCardTitle>Monica</MinimalCardTitle>
         <MinimalCardDescription>
-          Monica is your dedicated emotional well-being coach, here to listen,
-          support, and guide you with empathy. She helps you understand your
-          emotions, identify stress triggers, and develop healthier coping
-          mechanisms.
+         Monica provides a safe, soothing space to help you manage stress and anxiety. Through mindfulness, breathing, and grounding techniques, she helps you calm your mind, understand your triggers, and regain a sense of balance and control.
         </MinimalCardDescription>
         <Link
           href={'https://dustaggregator.vercel.app/'}
