@@ -82,7 +82,10 @@ export default function Kevin() {
           quality={100}
           className=" rounded-full"
         />
-        <MinimalCardTitle>Kevin</MinimalCardTitle>
+        <div className=' flex justify-between py-2'>
+            <MinimalCardTitle>Kevin</MinimalCardTitle>
+            <MinimalCardTitle>Trauma Recovery</MinimalCardTitle>
+        </div>
         <MinimalCardDescription>
           Kevin is a patient and empathetic companion who supports you through emotional healing and resilience building. He helps you process difficult experiences, rebuild trust, and find strength within yourself — always at your own pace, in a safe and understanding space.
         </MinimalCardDescription>

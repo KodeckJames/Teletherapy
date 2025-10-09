@@ -82,7 +82,10 @@ export default function Mwangi() {
           quality={100}
           className=" rounded-full"
         />
-        <MinimalCardTitle>Mwangi</MinimalCardTitle>
+        <div className=' flex justify-between py-2'>
+            <MinimalCardTitle>Mwangi</MinimalCardTitle>
+            <MinimalCardTitle>Depression support</MinimalCardTitle>
+        </div>
         <MinimalCardDescription>
           Mwangi is a calm, compassionate guide who helps you navigate feelings of sadness, low energy, and hopelessness. He offers gentle encouragement, practical self-care tips, and small steps toward emotional healing — reminding you that recovery is possible, one day at a time.
         </MinimalCardDescription>

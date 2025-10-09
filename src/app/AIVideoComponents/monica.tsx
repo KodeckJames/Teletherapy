@@ -82,7 +82,10 @@ export default function Monica() {
           quality={100}
           className=" rounded-full"
         />
-        <MinimalCardTitle>Monica</MinimalCardTitle>
+        <div className=' flex justify-between py-2'>
+            <MinimalCardTitle>Monica</MinimalCardTitle>
+            <MinimalCardTitle>Anxiety Management</MinimalCardTitle>
+        </div>
         <MinimalCardDescription>
          Monica provides a safe, soothing space to help you manage stress and anxiety. Through mindfulness, breathing, and grounding techniques, she helps you calm your mind, understand your triggers, and regain a sense of balance and control.
         </MinimalCardDescription>
