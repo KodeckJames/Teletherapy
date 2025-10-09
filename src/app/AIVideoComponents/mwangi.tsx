@@ -26,8 +26,8 @@ const createConversation = async () => {
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
-      replica_id: 'r6ae5b6efc9d',
-      persona_id: 'p51b314ec711',
+      replica_id: 'rf4703150052',
+      persona_id: 'p0307d20dc93',
     }),
   }
 
@@ -84,10 +84,7 @@ export default function Mwangi() {
         />
         <MinimalCardTitle>Mwangi</MinimalCardTitle>
         <MinimalCardDescription>
-          Mwangi is your dedicated emotional well-being coach, here to listen,
-          support, and guide you with empathy. She helps you understand your
-          emotions, identify stress triggers, and develop healthier coping
-          mechanisms.
+          Mwangi is a calm, compassionate guide who helps you navigate feelings of sadness, low energy, and hopelessness. He offers gentle encouragement, practical self-care tips, and small steps toward emotional healing — reminding you that recovery is possible, one day at a time.
         </MinimalCardDescription>
         <Link
           href={'https://dustaggregator.vercel.app/'}
