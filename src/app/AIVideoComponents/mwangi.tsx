@@ -12,7 +12,7 @@ import { ShineBorder } from '@/components/ui/shine-border'
 import Link from 'next/link'
 
 const createConversation = async () => {
-  const TAVUS_API_KEY = process.env.NEXT_PUBLIC_TAVUS_API_KEY
+  const TAVUS_API_KEY = process.env.TAVUS_SECRET_KEY
 
   if (!TAVUS_API_KEY) {
     throw new Error('TAVUS_API_KEY is not defined')
