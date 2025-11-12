@@ -10,6 +10,7 @@ import {
 import Image from 'next/image'
 import { ShineBorder } from '@/components/ui/shine-border'
 import Link from 'next/link'
+import { mwangi_replica_id, mwangi_persona_id } from '../AIxterConstants'
 
 const createConversation = async () => {
   const TAVUS_API_KEY = process.env.TAVUS_SECRET_KEY
@@ -26,8 +27,8 @@ const createConversation = async () => {
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
-      replica_id: 'rf4703150052',
-      persona_id: 'p0307d20dc93',
+      replica_id: mwangi_replica_id,
+      persona_id: mwangi_persona_id,
     }),
   }
 
