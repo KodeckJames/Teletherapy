@@ -1,16 +1,15 @@
 'use client'
 import { Button } from '@/components/ui/button'
-import { useState } from 'react'
 import { LoaderOne } from '@/components/ui/loader'
 import {
   MinimalCard,
   MinimalCardDescription,
   MinimalCardTitle,
 } from '@/components/ui/minimal-card'
-import Image from 'next/image'
 import { ShineBorder } from '@/components/ui/shine-border'
-import Link from 'next/link'
-import { mwangi_replica_id, mwangi_persona_id } from '../AIxterConstants'
+import Image from 'next/image'
+import { useState } from 'react'
+import { mwangi_persona_id, mwangi_replica_id } from '../AIxterConstants'
 
 const createConversation = async () => {
   const TAVUS_API_KEY = process.env.TAVUS_SECRET_KEY
@@ -49,7 +48,7 @@ const createConversation = async () => {
   }
 }
 
-export default function Mwangi() {
+export default function MwangiAudio() {
   const [isLoading, setIsLoading] = useState(false)
 
   const joinConversation = async () => {
@@ -95,17 +94,13 @@ export default function Mwangi() {
           emotional healing — reminding you that recovery is possible, one day
           at a time.
         </MinimalCardDescription>
-        <Link
-          href={'https://dustaggregator.vercel.app/'}
-          target="_blank"
-          rel="noopener noreferrer"
-        ></Link>
+
         <Button
           onClick={joinConversation}
           disabled={isLoading}
           className=" cursor-pointer"
         >
-          {isLoading ? <LoaderOne /> : 'Meet'}
+          {isLoading ? <LoaderOne /> : 'Call'}
         </Button>
       </MinimalCard>
     </>

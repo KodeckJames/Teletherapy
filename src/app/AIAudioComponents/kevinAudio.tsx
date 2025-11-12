@@ -1,16 +1,15 @@
 'use client'
 import { Button } from '@/components/ui/button'
-import { useState } from 'react'
 import { LoaderOne } from '@/components/ui/loader'
 import {
-  MinimalCard,
-  MinimalCardDescription,
-  MinimalCardTitle,
+    MinimalCard,
+    MinimalCardDescription,
+    MinimalCardTitle,
 } from '@/components/ui/minimal-card'
-import Image from 'next/image'
 import { ShineBorder } from '@/components/ui/shine-border'
-import Link from 'next/link'
-import { kevin_replica_id, kevin_persona_id } from '../AIxterConstants'
+import Image from 'next/image'
+import { useState } from 'react'
+import { kevin_persona_id, kevin_replica_id } from '../AIxterConstants'
 
 const createConversation = async () => {
   const TAVUS_API_KEY = process.env.NEXT_PUBLIC_TAVUS_API_KEY
@@ -94,17 +93,13 @@ export default function KevinAudio() {
           difficult experiences, rebuild trust, and find strength within
           yourself — always at your own pace, in a safe and understanding space.
         </MinimalCardDescription>
-        <Link
-          href={'https://dustaggregator.vercel.app/'}
-          target="_blank"
-          rel="noopener noreferrer"
-        ></Link>
+     
         <Button
           onClick={joinConversation}
           disabled={isLoading}
           className=" cursor-pointer"
         >
-          {isLoading ? <LoaderOne /> : 'Meet'}
+          {isLoading ? <LoaderOne /> : 'Call'}
         </Button>
       </MinimalCard>
     </>
