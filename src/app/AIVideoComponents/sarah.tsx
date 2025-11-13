@@ -74,6 +74,7 @@ export default function Sarah() {
           className=" rounded-full"
         />
         <MinimalCardTitle>Kemunto</MinimalCardTitle>
+        <MinimalCardTitle>Emotional Well Being</MinimalCardTitle>
         <MinimalCardDescription>
           Kemunto is your dedicated emotional well-being coach, here to listen,
           support, and guide you with empathy. She helps you understand your
