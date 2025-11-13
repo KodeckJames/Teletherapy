@@ -95,7 +95,7 @@ export default function DashboardLayout({
   return (
     <div
       className={cn(
-        'mx-auto flex w-full max-w-7xl flex-1 flex-col md:flex-row min-h-screen'
+        'mx-auto flex w-full max-w-7xl flex-col md:flex-row h-screen overflow-hidden'
       )}
     >
       <Sidebar open={open} setOpen={setOpen}>
@@ -172,10 +172,10 @@ export default function DashboardLayout({
   )
 }
 
-export const Logo = () => {
+const Logo = () => {
   return (
     <Link
-      href="/home"
+      href="/"
       className="relative z-20 flex items-center space-x-2 py-1 text-sm font-normal text-black dark:text-white"
     >
       <div className="flex items-center gap-2">
@@ -198,7 +198,7 @@ export const Logo = () => {
   )
 }
 
-export const LogoIcon = () => {
+const LogoIcon = () => {
   return (
     <Link
       href="/home"

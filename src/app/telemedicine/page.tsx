@@ -1,14 +1,12 @@
 'use client'
-import { TypingAnimation } from '@/components/ui/typing-animation'
-import { TextEffect } from '@/components/ui/text-effect'
-import { MagicCard } from '@/components/ui/magic-card'
-import Image from 'next/image'
 import { CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { MagicCard } from '@/components/ui/magic-card'
+import { TextAnimate } from '@/components/ui/text-animate'
+import { TextEffect } from '@/components/ui/text-effect'
+import { TypingAnimation } from '@/components/ui/typing-animation'
+import { BotMessageSquare, Calendar, FileText, PhoneCall, Users, Video } from 'lucide-react'
 import { useTheme } from 'next-themes'
 import Link from 'next/link'
-import { Video, PhoneCall, BotMessageSquare, Calendar, Users, FileText } from 'lucide-react'
-import { RainbowButton } from '@/components/ui/rainbow-button'
-import { TextAnimate } from '@/components/ui/text-animate'
 
 export default function TelemedicinePage() {
   const { theme } = useTheme()

@@ -7,8 +7,6 @@ import { MagicCard } from '@/components/ui/magic-card'
 import { useTheme } from 'next-themes'
 import { Badge } from '@/components/ui/badge'
 import { Input } from '@/components/ui/input'
-import { Textarea } from '@/components/ui/textarea'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 
 const doctors = [
   { name: "Dr. Sarah Moraa", specialty: "General Practitioner" },
@@ -227,17 +225,18 @@ export default function MedicalRecordsPage() {
               onChange={(e) => setSearchTerm(e.target.value)}
             />
           </div>
-          <Select value={selectedType} onValueChange={setSelectedType}>
-            <SelectTrigger className="w-full sm:w-[180px] h-10">
-              <Filter className="h-4 w-4 mr-2" />
-              <SelectValue placeholder="Filter by Type" />
-            </SelectTrigger>
-            <SelectContent>
+          <div className="flex items-center gap-2 w-full sm:w-auto">
+            <Filter className="h-4 w-4 text-muted-foreground" />
+            <select
+              value={selectedType}
+              onChange={(e) => setSelectedType(e.target.value)}
+              className="flex-1 min-w-0 h-10 px-3 py-2 border border-input bg-background text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:border-input rounded-md"
+            >
               {recordTypes.map(type => (
-                <SelectItem key={type} value={type}>{type}</SelectItem>
+                <option key={type} value={type}>{type}</option>
               ))}
-            </SelectContent>
-          </Select>
+            </select>
+          </div>
         </div>
       </div>
 
@@ -509,11 +508,11 @@ export default function MedicalRecordsPage() {
                     </div>
                     <div>
                       <label className="text-sm font-medium mb-1 block">Allergies</label>
-                      <Textarea
+                      <textarea
                         value={updateForm.allergies}
                         onChange={(e) => setUpdateForm({ ...updateForm, allergies: e.target.value })}
                         placeholder="List any known allergies..."
-                        className="h-20 resize-none"
+                        className="w-full h-20 px-3 py-2 border border-input rounded-md bg-background text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:border-input resize-none"
                         required
                       />
                     </div>

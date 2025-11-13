@@ -89,7 +89,7 @@ export default function TelemedicineLayout({
   return (
     <div
       className={cn(
-        'mx-auto flex w-full max-w-7xl flex-1 flex-col md:flex-row min-h-screen'
+        'mx-auto flex w-full max-w-7xl flex-col md:flex-row h-screen overflow-hidden'
       )}
     >
       <Sidebar open={open} setOpen={setOpen}>
@@ -127,7 +127,7 @@ export default function TelemedicineLayout({
   )
 }
 
-export const Logo = () => {
+const Logo = () => {
   return (
     <Link
       href="/"
@@ -151,7 +151,7 @@ export const Logo = () => {
   )
 }
 
-export const LogoIcon = () => {
+const LogoIcon = () => {
   return (
     <Link
       href="/telemedicine"

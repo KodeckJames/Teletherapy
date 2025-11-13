@@ -1,69 +1,13 @@
 'use client'
-import { useState, useEffect } from 'react'
-import { Calendar, Clock, User, Video, Phone, MessageCircle, X, AlertCircle } from 'lucide-react'
+import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
-import { MagicCard } from '@/components/ui/magic-card'
-import { useTheme } from 'next-themes'
 import { Input } from '@/components/ui/input'
+import { MagicCard } from '@/components/ui/magic-card'
+import { Calendar, Clock, MessageCircle, Phone, Video, AlertCircle, User } from 'lucide-react'
+import { useTheme } from 'next-themes'
+import { useEffect, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
-
-const doctors = [
-  {
-    id: 1,
-    name: "Dr. Sarah Moraa",
-    specialty: "General Practitioner",
-    experience: "12 years",
-    rating: 4.9,
-    reviews: 127,
-    location: "Nairobi, KE",
-    languages: ["English", "Swahili"],
-    availability: "Today",
-    price: "12,000 KES",
-    isOnline: true
-  },
-  {
-    id: 2,
-    name: "Dr. Michael Otieno",
-    specialty: "Cardiologist",
-    experience: "15 years",
-    rating: 4.8,
-    reviews: 89,
-    location: "Nairobi, KE",
-    languages: ["English", "Swahili"],
-    availability: "Tomorrow",
-    price: "20,000 KES",
-    isOnline: true
-  },
-  {
-    id: 3,
-    name: "Dr. Ann Mwangi",
-    specialty: "Pediatrician",
-    experience: "8 years",
-    rating: 4.7,
-    reviews: 156,
-    location: "Mombasa, KE",
-    languages: ["English", "Swahili"],
-    availability: "Today",
-    price: "15,000 KES",
-    isOnline: false
-  },
-  {
-    id: 4,
-    name: "Dr. Alice Johnson",
-    specialty: "Neurologist",
-    experience: "10 years",
-    rating: 4.9,
-    reviews: 203,
-    location: "Nairobi, KE",
-    languages: ["English"],
-    availability: "Tomorrow",
-    price: "18,000 KES",
-    isOnline: true
-  }
-]
-
 const initialAppointments = [
   {
     id: 1,
@@ -102,6 +46,13 @@ const initialAppointments = [
     icon: MessageCircle
   }
 ]
+
+const doctors = [
+  { id: 1, name: "Dr. Sarah Moraa", specialty: "General Practitioner" },
+  { id: 2, name: "Dr. Michael Otieno", specialty: "Cardiologist" },
+  { id: 3, name: "Dr. Ann Mwangi", specialty: "Pediatrician" }
+]
+
 
 const timeSlots = [
   '9:00 AM', '9:30 AM', '10:00 AM', '10:30 AM', '11:00 AM', '11:30 AM',
