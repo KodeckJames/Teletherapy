@@ -1,50 +1,43 @@
 'use client'
 import { Button } from '@/components/ui/button'
-import { useState } from 'react'
 import { LoaderOne } from '@/components/ui/loader'
 import {
   MinimalCard,
   MinimalCardDescription,
   MinimalCardTitle,
 } from '@/components/ui/minimal-card'
-import Image from 'next/image'
 import { ShineBorder } from '@/components/ui/shine-border'
-import Link from 'next/link'
+import Image from 'next/image'
+import { useState } from 'react'
+import { kevin_persona_id, kevin_replica_id } from '../AIxterConstants'
 
 const createConversation = async () => {
-  const TAVUS_API_KEY = process.env.TAVUS_SECRET_KEY
-
-  if (!TAVUS_API_KEY) {
-    throw new Error('TAVUS_API_KEY is not defined')
-  }
-
-  const url = 'https://tavusapi.com/v2/conversations'
-  const options = {
-    method: 'POST',
-    headers: {
-      'x-api-key': TAVUS_API_KEY,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      replica_id: 'r62baeccd777',
-      persona_id: 'p8a406310077',
-    }),
-  }
-
-  try {
-    const response = await fetch(url, options)
-
-    if (!response.ok) {
-      throw new Error(`API Error: ${response.status} ${response.statusText}`)
+  const url = '/api/tavusConvo'
+    const options = {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        replica_id: kevin_replica_id,
+        persona_id: kevin_persona_id,
+      }),
     }
-
-    const data = await response.json()
-    console.log(data)
-    return data // Return the data so it can be used
-  } catch (error) {
-    console.error('Error creating conversation:', error)
-    throw error // Re-throw to handle in the component
-  }
+  
+    try {
+      const response = await fetch(url, options)
+      if (!response.ok) {
+        const errorData = await response.json()
+        console.error('API Error Response:', errorData)
+        throw new Error(`API Error: ${response.status} ${response.statusText}`)
+      }
+      const data = await response.json()
+      console.log(data)
+      return data
+    } catch (error) {
+      console.error('Error creating conversation:', error)
+      throw error
+    }
 }
 
 export default function Kevin() {
@@ -89,11 +82,7 @@ export default function Kevin() {
         <MinimalCardDescription>
           Kevin is a patient and empathetic companion who supports you through emotional healing and resilience building. He helps you process difficult experiences, rebuild trust, and find strength within yourself — always at your own pace, in a safe and understanding space.
         </MinimalCardDescription>
-        <Link
-          href={'https://dustaggregator.vercel.app/'}
-          target="_blank"
-          rel="noopener noreferrer"
-        ></Link>
+   
         <Button
           onClick={joinConversation}
           disabled={isLoading}
