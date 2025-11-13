@@ -73,7 +73,10 @@ export default function Sarah() {
           quality={100}
           className=" rounded-full"
         />
-        <MinimalCardTitle>Kemunto</MinimalCardTitle>
+        <div className='flex justify-between py-2'>
+          <MinimalCardTitle>Kemunto</MinimalCardTitle>
+          <MinimalCardTitle>Emotional Well Being</MinimalCardTitle>
+        </div>
         <MinimalCardDescription>
           Kemunto is your dedicated emotional well-being coach, here to listen,
           support, and guide you with empathy. She helps you understand your
