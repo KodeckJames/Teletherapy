@@ -9,21 +9,13 @@ import {
 } from '@/components/ui/minimal-card'
 import Image from 'next/image'
 import { ShineBorder } from '@/components/ui/shine-border'
-import Link from 'next/link'
 import { sarah_persona_id, sarah_replica_id } from '../AIxterConstants'
 
 const createConversation = async () => {
-  const TAVUS_API_KEY = process.env.TAVUS_SECRET_KEY
-
-  if (!TAVUS_API_KEY) {
-    throw new Error('TAVUS_API_KEY is not defined')
-  }
-
-  const url = 'https://tavusapi.com/v2/conversations'
+  const url = '/api/tavusConvo'
   const options = {
     method: 'POST',
     headers: {
-      'x-api-key': TAVUS_API_KEY,
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
@@ -34,17 +26,17 @@ const createConversation = async () => {
 
   try {
     const response = await fetch(url, options)
-
     if (!response.ok) {
+      const errorData = await response.json()
+      console.error('API Error Response:', errorData)
       throw new Error(`API Error: ${response.status} ${response.statusText}`)
     }
-
     const data = await response.json()
     console.log(data)
-    return data // Return the data so it can be used
+    return data
   } catch (error) {
     console.error('Error creating conversation:', error)
-    throw error // Re-throw to handle in the component
+    throw error
   }
 }
 
@@ -55,8 +47,6 @@ export default function Sarah() {
     setIsLoading(true)
     try {
       const res = await createConversation()
-
-      // Check if conversation_url exists in the response
       if (res && res.conversation_url) {
         window.location.href = res.conversation_url
       } else {
@@ -83,21 +73,14 @@ export default function Sarah() {
           quality={100}
           className=" rounded-full"
         />
-        <div className=' flex justify-between py-2'> 
-          <MinimalCardTitle>Kemunto</MinimalCardTitle>
-          <MinimalCardTitle>Emotional Well being</MinimalCardTitle>
-        </div>
+        <MinimalCardTitle>Kemunto</MinimalCardTitle>
         <MinimalCardDescription>
           Kemunto is your dedicated emotional well-being coach, here to listen,
           support, and guide you with empathy. She helps you understand your
           emotions, identify stress triggers, and develop healthier coping
           mechanisms.
         </MinimalCardDescription>
-        <Link
-          href={'https://dustaggregator.vercel.app/'}
-          target="_blank"
-          rel="noopener noreferrer"
-        ></Link>
+        
         <Button
           onClick={joinConversation}
           disabled={isLoading}
