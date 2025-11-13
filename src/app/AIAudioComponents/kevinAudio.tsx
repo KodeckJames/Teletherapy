@@ -2,9 +2,9 @@
 import { Button } from '@/components/ui/button'
 import { LoaderOne } from '@/components/ui/loader'
 import {
-    MinimalCard,
-    MinimalCardDescription,
-    MinimalCardTitle,
+  MinimalCard,
+  MinimalCardDescription,
+  MinimalCardTitle,
 } from '@/components/ui/minimal-card'
 import { ShineBorder } from '@/components/ui/shine-border'
 import Image from 'next/image'
@@ -12,39 +12,32 @@ import { useState } from 'react'
 import { kevin_persona_id, kevin_replica_id } from '../AIxterConstants'
 
 const createConversation = async () => {
-  const TAVUS_API_KEY = process.env.NEXT_PUBLIC_TAVUS_API_KEY
-
-  if (!TAVUS_API_KEY) {
-    throw new Error('TAVUS_API_KEY is not defined')
-  }
-
-  const url = 'https://tavusapi.com/v2/conversations'
+  const url = '/api/tavusConvo'
   const options = {
     method: 'POST',
     headers: {
-      'x-api-key': TAVUS_API_KEY,
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
       replica_id: kevin_replica_id,
       persona_id: kevin_persona_id,
-      audio_only:true,
+      audio_only: true,
     }),
   }
 
   try {
     const response = await fetch(url, options)
-
     if (!response.ok) {
+      const errorData = await response.json()
+      console.error('API Error Response:', errorData)
       throw new Error(`API Error: ${response.status} ${response.statusText}`)
     }
-
     const data = await response.json()
     console.log(data)
-    return data // Return the data so it can be used
+    return data
   } catch (error) {
     console.error('Error creating conversation:', error)
-    throw error // Re-throw to handle in the component
+    throw error
   }
 }
 
@@ -93,7 +86,7 @@ export default function KevinAudio() {
           difficult experiences, rebuild trust, and find strength within
           yourself — always at your own pace, in a safe and understanding space.
         </MinimalCardDescription>
-     
+
         <Button
           onClick={joinConversation}
           disabled={isLoading}
