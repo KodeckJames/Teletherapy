@@ -1,11 +1,11 @@
 'use client'
-import { useState } from 'react'
-import { Video, VideoOff, Mic, MicOff, Phone, PhoneOff, Users } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { MagicCard } from '@/components/ui/magic-card'
-import { useTheme } from 'next-themes'
 import { TypingAnimation } from '@/components/ui/typing-animation'
+import { Mic, MicOff, Phone, PhoneOff, Users, Video, VideoOff } from 'lucide-react'
+import { useTheme } from 'next-themes'
+import { useState } from 'react'
 
 export default function LiveVideoPage() {
   const [isCallActive, setIsCallActive] = useState(false)

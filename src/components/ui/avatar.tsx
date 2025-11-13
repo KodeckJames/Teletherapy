@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils"
+import Image from "next/image"
 
 interface AvatarProps {
   className?: string
@@ -26,7 +27,7 @@ export function AvatarImage({
   alt: string 
 }) {
   return (
-    <img
+    <Image
       src={src}
       alt={alt}
       className={cn("aspect-square h-full w-full", className)}

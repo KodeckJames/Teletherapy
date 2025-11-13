@@ -1,20 +1,20 @@
 // app/telemedicine/voice/page.tsx
 'use client'
-import { useState, useEffect, useRef } from 'react'
+import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
 import {
-  Phone,
-  PhoneOff,
+  Calendar,
+  MessageSquare,
   Mic,
   MicOff,
-  Volume2,
-  MessageSquare,
-  User,
+  Phone,
+  PhoneOff,
   Shield,
-  Calendar,
+  User,
+  Volume2,
 } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
 
 export default function VoiceConsultation() {
   const [isAudioOn, setIsAudioOn] = useState(true)
@@ -294,7 +294,7 @@ export default function VoiceConsultation() {
                     <div className="flex justify-end">
                       <div className="bg-green-100 dark:bg-green-900 rounded-lg p-3 max-w-[80%]">
                         <p className="text-sm">
-                          I'm doing okay, just concerned about these symptoms
+                          I&apos;m doing okay, just concerned about these symptoms
                         </p>
                         <span className="text-xs text-gray-500">
                           You • Just now
