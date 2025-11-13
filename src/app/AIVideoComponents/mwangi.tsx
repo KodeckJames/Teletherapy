@@ -13,63 +13,54 @@ import Link from 'next/link'
 import { mwangi_replica_id, mwangi_persona_id } from '../AIxterConstants'
 
 const createConversation = async () => {
-  const TAVUS_API_KEY = process.env.TAVUS_SECRET_KEY
-
-  if (!TAVUS_API_KEY) {
-    throw new Error('TAVUS_API_KEY is not defined')
-  }
-
-  const url = 'https://tavusapi.com/v2/conversations'
-  const options = {
-    method: 'POST',
-    headers: {
-      'x-api-key': TAVUS_API_KEY,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      replica_id: mwangi_replica_id,
-      persona_id: mwangi_persona_id,
-    }),
-  }
-
-  try {
-    const response = await fetch(url, options)
-
-    if (!response.ok) {
-      throw new Error(`API Error: ${response.status} ${response.statusText}`)
+   const url = '/api/tavusConvo'
+    const options = {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        replica_id: mwangi_replica_id,
+        persona_id: mwangi_persona_id,
+      }),
     }
-
-    const data = await response.json()
-    console.log(data)
-    return data // Return the data so it can be used
-  } catch (error) {
-    console.error('Error creating conversation:', error)
-    throw error // Re-throw to handle in the component
-  }
+  
+    try {
+      const response = await fetch(url, options)
+      if (!response.ok) {
+        const errorData = await response.json()
+        console.error('API Error Response:', errorData)
+        throw new Error(`API Error: ${response.status} ${response.statusText}`)
+      }
+      const data = await response.json()
+      console.log(data)
+      return data
+    } catch (error) {
+      console.error('Error creating conversation:', error)
+      throw error
+    }
 }
 
 export default function Mwangi() {
   const [isLoading, setIsLoading] = useState(false)
-
-  const joinConversation = async () => {
-    setIsLoading(true)
-    try {
-      const res = await createConversation()
-
-      // Check if conversation_url exists in the response
-      if (res && res.conversation_url) {
-        window.location.href = res.conversation_url
-      } else {
-        console.error('No conversation_url in response:', res)
-        alert('Failed to get conversation URL')
+  
+    const joinConversation = async () => {
+      setIsLoading(true)
+      try {
+        const res = await createConversation()
+        if (res && res.conversation_url) {
+          window.location.href = res.conversation_url
+        } else {
+          console.error('No conversation_url in response:', res)
+          alert('Failed to get conversation URL')
+        }
+      } catch (error) {
+        console.error('Failed to join conversation:', error)
+        alert('Failed to start conversation. Please try again.')
+      } finally {
+        setIsLoading(false)
       }
-    } catch (error) {
-      console.error('Failed to join conversation:', error)
-      alert('Failed to start conversation. Please try again.')
-    } finally {
-      setIsLoading(false)
     }
-  }
 
   return (
     <>
