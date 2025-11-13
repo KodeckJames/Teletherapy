@@ -172,7 +172,7 @@ export default function DashboardLayout({
   )
 }
 
-export const Logo = () => {
+const Logo = () => {
   return (
     <Link
       href="/"
