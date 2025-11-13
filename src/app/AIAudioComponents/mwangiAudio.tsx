@@ -12,32 +12,33 @@ import { useState } from 'react'
 import { mwangi_persona_id, mwangi_replica_id } from '../AIxterConstants'
 
 const createConversation = async () => {
-   const url = '/api/tavusConvo'
-    const options = {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        replica_id: mwangi_replica_id,
-        persona_id: mwangi_persona_id,
-      }),
+  const url = '/api/tavusConvo'
+  const options = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      replica_id: mwangi_replica_id,
+      persona_id: mwangi_persona_id,
+      audio_only: true,
+    }),
+  }
+
+  try {
+    const response = await fetch(url, options)
+    if (!response.ok) {
+      const errorData = await response.json()
+      console.error('API Error Response:', errorData)
+      throw new Error(`API Error: ${response.status} ${response.statusText}`)
     }
-  
-    try {
-      const response = await fetch(url, options)
-      if (!response.ok) {
-        const errorData = await response.json()
-        console.error('API Error Response:', errorData)
-        throw new Error(`API Error: ${response.status} ${response.statusText}`)
-      }
-      const data = await response.json()
-      console.log(data)
-      return data
-    } catch (error) {
-      console.error('Error creating conversation:', error)
-      throw error
-    }
+    const data = await response.json()
+    console.log(data)
+    return data
+  } catch (error) {
+    console.error('Error creating conversation:', error)
+    throw error
+  }
 }
 
 export default function MwangiAudio() {
