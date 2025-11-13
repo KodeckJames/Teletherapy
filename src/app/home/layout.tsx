@@ -100,7 +100,7 @@ export default function DashboardLayout({
     >
       <Sidebar open={open} setOpen={setOpen}>
         <SidebarBody className="justify-between gap-10">
-          <div className="flex flex-1 flex-col overflow-x-hidden">
+          <div className="flex flex-1 flex-col overflow-x-hidden overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
             {open ? <Logo /> : <LogoIcon />}
 
             <div className="mt-8 flex flex-col gap-6">
