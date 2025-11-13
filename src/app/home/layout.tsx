@@ -175,7 +175,7 @@ export default function DashboardLayout({
 export const Logo = () => {
   return (
     <Link
-      href="/home"
+      href="/"
       className="relative z-20 flex items-center space-x-2 py-1 text-sm font-normal text-black dark:text-white"
     >
       <div className="flex items-center gap-2">
