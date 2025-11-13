@@ -11,7 +11,7 @@ export default function Features() {
             Complete Virtual Healthcare Solution
           </h2>
         </div>
-        <div className="@min-4xl:max-w-full @min-4xl:grid-cols-2 @min-4xl:grid-cols-3 mx-auto mt-8 grid max-w-sm gap-6 [--color-background:var(--color-muted)] [--color-card:var(--color-muted)] *:text-center md:mt-16 dark:[--color-muted:var(--color-zinc-900)]">
+        <div className="@min-4xl:max-w-full @min-4xl:grid-cols-2 mx-auto mt-8 grid max-w-sm gap-6 [--color-background:var(--color-muted)] [--color-card:var(--color-muted)] *:text-center md:mt-16 dark:[--color-muted:var(--color-zinc-900)]">
           <Card className="group border-0 shadow-none">
             <CardHeader className="pb-3">
               <CardDecorator>

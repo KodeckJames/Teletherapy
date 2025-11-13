@@ -95,12 +95,12 @@ export default function DashboardLayout({
   return (
     <div
       className={cn(
-        'mx-auto flex w-full max-w-7xl flex-1 flex-col md:flex-row min-h-screen'
+        'mx-auto flex w-full max-w-7xl flex-col md:flex-row h-screen overflow-hidden'
       )}
     >
       <Sidebar open={open} setOpen={setOpen}>
         <SidebarBody className="justify-between gap-10">
-          <div className="flex flex-1 flex-col overflow-x-hidden overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+          <div className="flex flex-1 flex-col overflow-x-hidden">
             {open ? <Logo /> : <LogoIcon />}
 
             <div className="mt-8 flex flex-col gap-6">
