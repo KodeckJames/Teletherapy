@@ -79,26 +79,49 @@ export default function HeroSection() {
             <div className="mx-auto max-w-7xl px-6">
               <div className="text-center sm:mx-auto lg:mr-auto lg:mt-0">
                 <AnimatedGroup variants={transitionVariants}>
-                  <Link
-                    href="/home"
-                    className="hover:bg-background dark:hover:border-t-border bg-muted group mx-auto flex w-fit items-center gap-4 rounded-full border p-1 pl-4 shadow-md shadow-zinc-950/5 transition-colors duration-300 dark:border-t-white/5 dark:shadow-zinc-950"
-                  >
-                    <span className="text-foreground text-sm">
-                      Get in touch with our AI therapists
-                    </span>
-                    <span className="dark:border-background block h-4 w-0.5 border-l bg-white dark:bg-zinc-700"></span>
+                  <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                    <Link
+                      href="/home"
+                      className="hover:bg-background dark:hover:border-t-border bg-muted group mx-auto flex w-fit items-center gap-4 rounded-full border p-1 pl-4 shadow-md shadow-zinc-950/5 transition-colors duration-300 dark:border-t-white/5 dark:shadow-zinc-950"
+                    >
+                      <span className="text-foreground text-sm">
+                        Try AI Therapy Sessions
+                      </span>
+                      <span className="dark:border-background block h-4 w-0.5 border-l bg-white dark:bg-zinc-700"></span>
 
-                    <div className="bg-background group-hover:bg-muted size-6 overflow-hidden rounded-full duration-500">
-                      <div className="flex w-12 -translate-x-1/2 duration-500 ease-in-out group-hover:translate-x-0">
-                        <span className="flex size-6">
-                          <ArrowRight className="m-auto size-3" />
-                        </span>
-                        <span className="flex size-6">
-                          <ArrowRight className="m-auto size-3" />
-                        </span>
+                      <div className="bg-background group-hover:bg-muted size-6 overflow-hidden rounded-full duration-500">
+                        <div className="flex w-12 -translate-x-1/2 duration-500 ease-in-out group-hover:translate-x-0">
+                          <span className="flex size-6">
+                            <ArrowRight className="m-auto size-3" />
+                          </span>
+                          <span className="flex size-6">
+                            <ArrowRight className="m-auto size-3" />
+                          </span>
+                        </div>
                       </div>
-                    </div>
-                  </Link>
+                    </Link>
+
+                    <Link
+                      href="/telemedicine"
+                      className="hover:bg-background dark:hover:border-t-border bg-primary group mx-auto flex w-fit items-center gap-4 rounded-full border p-1 pl-4 shadow-md shadow-zinc-950/5 transition-colors duration-300 dark:border-t-white/5 dark:shadow-zinc-950"
+                    >
+                      <span className="text-primary-foreground text-sm">
+                        Consult Real Doctors
+                      </span>
+                      <span className="dark:border-background block h-4 w-0.5 border-l bg-white dark:bg-zinc-700"></span>
+
+                      <div className="bg-background group-hover:bg-muted size-6 overflow-hidden rounded-full duration-500">
+                        <div className="flex w-12 -translate-x-1/2 duration-500 ease-in-out group-hover:translate-x-0">
+                          <span className="flex size-6">
+                            <ArrowRight className="m-auto size-3" />
+                          </span>
+                          <span className="flex size-6">
+                            <ArrowRight className="m-auto size-3" />
+                          </span>
+                        </div>
+                      </div>
+                    </Link>
+                  </div>
                 </AnimatedGroup>
 
                 <TextEffect
@@ -107,7 +130,7 @@ export default function HeroSection() {
                   as="h1"
                   className="mx-auto mt-8 max-w-4xl text-balance text-5xl max-md:font-semibold md:text-7xl xl:text-[5.25rem]"
                 >
-                  Revolutionizing Mental Health Through VR
+                  Complete Healthcare in Virtual Reality
                 </TextEffect>
                 <TextEffect
                   per="line"
@@ -117,10 +140,8 @@ export default function HeroSection() {
                   as="p"
                   className="mx-auto mt-8 max-w-2xl text-balance text-lg"
                 >
-                  Experience the future of therapy with our AI-powered virtual
-                  reality platform. Connect with compassionate AI therapists in
-                  immersive, calming environments designed for your healing
-                  journey.
+                  Experience the future of healthcare with AI-powered therapy and professional telemedicine. 
+                  Connect with compassionate AI therapists or licensed doctors in immersive virtual environments.
                 </TextEffect>
 
                 <AnimatedGroup
@@ -135,12 +156,17 @@ export default function HeroSection() {
                     },
                     ...transitionVariants,
                   }}
-                  className="mt-8 max-md:mt-12 flex flex-col items-center justify-center gap-2 md:flex-row"
+                  className="mt-8 max-md:mt-12 flex flex-col items-center justify-center gap-4 md:flex-row"
                 >
                   <Link href={'/home'}>
-                      <RainbowButton className=" border-primary bg-primary p-7 text-lg rounded-xl">
-                        Start Therapy
-                      </RainbowButton>
+                    <RainbowButton className="border-primary bg-primary p-7 text-lg rounded-xl">
+                      Start AI Therapy
+                    </RainbowButton>
+                  </Link>
+                  <Link href={'/telemedicine'}>
+                    <RainbowButton className="border-primary bg-primary p-7 text-lg rounded-xl">
+                      Consult Doctors
+                    </RainbowButton>
                   </Link>
                 </AnimatedGroup>
               </div>
@@ -159,7 +185,6 @@ export default function HeroSection() {
                 ...transitionVariants,
               }}
             >
-              {/* No children needed here, so provide an empty fragment */}
               <></>
             </AnimatedGroup>
           </div>

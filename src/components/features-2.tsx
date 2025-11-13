@@ -1,5 +1,5 @@
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
-import { RectangleGoggles, Lock, BotIcon, Zap } from 'lucide-react'
+import { RectangleGoggles, Lock, BotIcon, Zap, Stethoscope, Shield } from 'lucide-react'
 import { ReactNode } from 'react'
 
 export default function Features() {
@@ -8,10 +8,10 @@ export default function Features() {
       <div className="@container mx-auto max-w-5xl px-6">
         <div className="text-center">
           <h2 className="text-balance text-4xl font-semibold lg:text-5xl">
-            Why choose Teletherapy?
+            Complete Virtual Healthcare Solution
           </h2>
         </div>
-        <div className="@min-4xl:max-w-full @min-4xl:grid-cols-2 mx-auto mt-8 grid max-w-sm gap-6 [--color-background:var(--color-muted)] [--color-card:var(--color-muted)] *:text-center md:mt-16 dark:[--color-muted:var(--color-zinc-900)]">
+        <div className="@min-4xl:max-w-full @min-4xl:grid-cols-2 @min-4xl:grid-cols-3 mx-auto mt-8 grid max-w-sm gap-6 [--color-background:var(--color-muted)] [--color-card:var(--color-muted)] *:text-center md:mt-16 dark:[--color-muted:var(--color-zinc-900)]">
           <Card className="group border-0 shadow-none">
             <CardHeader className="pb-3">
               <CardDecorator>
@@ -33,6 +33,23 @@ export default function Features() {
           <Card className="group border-0 shadow-none">
             <CardHeader className="pb-3">
               <CardDecorator>
+                <Stethoscope className="size-6" aria-hidden />
+              </CardDecorator>
+
+              <h3 className="mt-6 font-medium">Professional Telemedicine</h3>
+            </CardHeader>
+
+            <CardContent>
+              <p className="mt-3 text-sm">
+                Connect with licensed healthcare professionals for comprehensive
+                medical consultations, prescriptions, and ongoing care management.
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card className="group border-0 shadow-none">
+            <CardHeader className="pb-3">
+              <CardDecorator>
                 <RectangleGoggles className="size-6" aria-hidden />
               </CardDecorator>
 
@@ -42,8 +59,24 @@ export default function Features() {
             <CardContent>
               <p className="mt-3 text-sm">
                 Step into carefully crafted virtual worlds designed to promote
-                healing, from serene forests to cozy therapy rooms, all built
-                with Unity technology.
+                healing, from serene forests to modern clinic rooms.
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card className="group border-0 shadow-none">
+            <CardHeader className="pb-3">
+              <CardDecorator>
+                <Shield className="size-6" aria-hidden />
+              </CardDecorator>
+
+              <h3 className="mt-6 font-medium">HIPAA Compliant</h3>
+            </CardHeader>
+
+            <CardContent>
+              <p className="mt-3 text-sm">
+                Your medical information is protected with enterprise-grade
+                security and full HIPAA compliance for complete privacy.
               </p>
             </CardContent>
           </Card>
@@ -59,12 +92,12 @@ export default function Features() {
 
             <CardContent>
               <p className="mt-3 text-sm">
-                Your mental health journey is completely private and secure. All
-                sessions are encrypted and confidential, giving you peace of
-                mind to open up freely.
+                Your health journey is completely private and secure. All
+                sessions are encrypted and confidential.
               </p>
             </CardContent>
           </Card>
+
           <Card className="group border-0 shadow-none">
             <CardHeader className="pb-3">
               <CardDecorator>
@@ -76,9 +109,8 @@ export default function Features() {
 
             <CardContent>
               <p className="mt-3 text-sm">
-                No waiting lists or appointments. Access your AI therapist
-                whenever you need support, day or night, from the comfort of
-                your own space.
+                No waiting lists or appointments needed for AI therapy, and
+                quick access to doctors for telemedicine consultations.
               </p>
             </CardContent>
           </Card>
