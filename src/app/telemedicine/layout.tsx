@@ -127,7 +127,7 @@ export default function TelemedicineLayout({
   )
 }
 
-export const Logo = () => {
+const Logo = () => {
   return (
     <Link
       href="/"
@@ -151,7 +151,7 @@ export const Logo = () => {
   )
 }
 
-export const LogoIcon = () => {
+const LogoIcon = () => {
   return (
     <Link
       href="/telemedicine"
