@@ -17,38 +17,29 @@ export default function SidebarComponent() {
     {
       label: 'Dashboard',
       href: '#',
-      icon: (
-        <IconBrandTabler className="h-5 w-5 shrink-0" />
-      ),
+      icon: <IconBrandTabler className="h-5 w-5 shrink-0" />,
     },
     {
       label: 'Profile',
       href: '#',
-      icon: (
-        <IconUserBolt className="h-5 w-5 shrink-0" />
-      ),
+      icon: <IconUserBolt className="h-5 w-5 shrink-0" />,
     },
     {
       label: 'Settings',
       href: '#',
-      icon: (
-        <IconSettings className="h-5 w-5 shrink-0" />
-      ),
+      icon: <IconSettings className="h-5 w-5 shrink-0" />,
     },
     {
       label: 'Logout',
       href: '#',
-      icon: (
-        <IconArrowLeft className="h-5 w-5 shrink-0" />
-      ),
+      icon: <IconArrowLeft className="h-5 w-5 shrink-0" />,
     },
   ]
   const [open, setOpen] = useState(false)
   return (
     <div
       className={cn(
-        'mx-auto flex w-full max-w-7xl flex-1 flex-col overflow-hidden border md:flex-row',
-        'h-screen'
+        'mx-auto flex w-full max-w-7xl flex-1 flex-col overflow-hidden border md:flex-row'
       )}
     >
       <Sidebar open={open} setOpen={setOpen}>
@@ -127,8 +118,8 @@ export const LogoIcon = () => {
 // Dummy dashboard component with content
 const Dashboard = () => {
   return (
-    <div className="flex flex-1">
-      <div className="flex h-full w-full flex-1 flex-col gap-2 rounded-tl-2xl border p-2 md:p-10">
+    <div className="flex flex-1 overflow-hidden">
+      <div className="flex w-full flex-1 flex-col gap-2 rounded-tl-2xl border p-2 md:p-10 overflow-y-auto">
         <div className="flex gap-2">
           {[...new Array(4)].map((i, idx) => (
             <div
@@ -141,7 +132,7 @@ const Dashboard = () => {
           {[...new Array(2)].map((i, idx) => (
             <div
               key={'second-array-demo-1' + idx}
-              className="h-full w-full animate-pulse rounded-lg"
+              className="min-h-[300px] w-full animate-pulse rounded-lg"
             ></div>
           ))}
         </div>

@@ -89,13 +89,12 @@ export default function TelemedicineLayout({
   return (
     <div
       className={cn(
-        'mx-auto flex w-full max-w-7xl flex-1 flex-col md:flex-row',
-        'h-screen'
+        'mx-auto flex w-full max-w-7xl flex-1 flex-col md:flex-row min-h-screen'
       )}
     >
       <Sidebar open={open} setOpen={setOpen}>
         <SidebarBody className="justify-between gap-10">
-          <div className="flex flex-1 flex-col overflow-x-hidden overflow-y-auto">
+          <div className="flex flex-1 flex-col overflow-x-hidden overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
             {open ? <Logo /> : <LogoIcon />}
             <div className="mt-8 flex flex-col gap-2">
               {links.map((link, idx) => (
@@ -111,16 +110,16 @@ export default function TelemedicineLayout({
               ))}
             </div>
           </div>
-          <div className=' flex flex-col items-start justify-center gap-4 pb-8'>
+          <div className=" flex flex-col items-start justify-center gap-4 pb-8">
             <AnimatedThemeToggler />
-            <UserButton/>
+            <UserButton />
           </div>
         </SidebarBody>
       </Sidebar>
 
       {/* Main content area */}
-      <div className="flex flex-1">
-        <div className="flex h-full w-full flex-1 flex-col gap-2 rounded-l-2xl border p-2 md:p-10 ">
+      <div className="flex flex-1 min-h-0">
+        <div className="flex w-full flex-1 flex-col gap-2 rounded-l-2xl border p-2 md:p-10 overflow-y-auto">
           {children}
         </div>
       </div>

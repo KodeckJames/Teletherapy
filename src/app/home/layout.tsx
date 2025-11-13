@@ -95,15 +95,14 @@ export default function DashboardLayout({
   return (
     <div
       className={cn(
-        'mx-auto flex w-full max-w-7xl flex-1 flex-col md:flex-row',
-        'h-screen'
+        'mx-auto flex w-full max-w-7xl flex-1 flex-col md:flex-row min-h-screen'
       )}
     >
       <Sidebar open={open} setOpen={setOpen}>
         <SidebarBody className="justify-between gap-10">
           <div className="flex flex-1 flex-col overflow-x-hidden overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
             {open ? <Logo /> : <LogoIcon />}
-            
+
             <div className="mt-8 flex flex-col gap-6">
               {/* AI Therapy Section */}
               <div className="space-y-2">
@@ -119,7 +118,8 @@ export default function DashboardLayout({
                       key={idx}
                       className={cn(
                         'mx-2 rounded-md transition-colors hover:bg-accent duration-200',
-                        pathname === link.href && 'bg-primary text-primary-foreground'
+                        pathname === link.href &&
+                          'bg-primary text-primary-foreground'
                       )}
                     >
                       <SidebarLink link={link} />
@@ -142,7 +142,8 @@ export default function DashboardLayout({
                       key={idx}
                       className={cn(
                         'mx-2 rounded-md transition-colors hover:bg-accent duration-200',
-                        pathname === link.href && 'bg-primary text-primary-foreground'
+                        pathname === link.href &&
+                          'bg-primary text-primary-foreground'
                       )}
                     >
                       <SidebarLink link={link} />
@@ -154,7 +155,7 @@ export default function DashboardLayout({
           </div>
 
           {/* Bottom Section */}
-          <div className='flex flex-col items-start justify-center gap-4 pb-8'>
+          <div className="flex flex-col items-start justify-center gap-4 pb-8">
             <AnimatedThemeToggler />
             <UserButton />
           </div>
@@ -162,8 +163,8 @@ export default function DashboardLayout({
       </Sidebar>
 
       {/* Main content area */}
-      <div className="flex flex-1">
-        <div className="flex h-full w-full flex-1 flex-col gap-2 rounded-l-2xl border p-2 md:p-10">
+      <div className="flex flex-1 min-h-0">
+        <div className="flex w-full flex-1 flex-col gap-2 rounded-l-2xl border p-2 md:p-10 overflow-y-auto">
           {children}
         </div>
       </div>

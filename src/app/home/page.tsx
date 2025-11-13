@@ -85,7 +85,7 @@ export default function HomePage() {
                     quality={100}
                     priority
                   />
-                  <CardTitle>You're Not Alone</CardTitle>
+                  <CardTitle>You&apos;re Not Alone</CardTitle>
                 </div>
                 <CardDescription>
                   1 in 5 people experience mental health challenges. Taking the
@@ -207,7 +207,7 @@ export default function HomePage() {
             >
               While our AI therapists provide valuable support and guidance, they
               are not a replacement for professional medical advice. If
-              you're experiencing a crisis, please contact emergency services
+              you&apos;re experiencing a crisis, please contact emergency services
               or a crisis hotline immediately.
             </TextAnimate>
           </div>

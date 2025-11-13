@@ -2,7 +2,7 @@ import { SignIn } from '@clerk/nextjs'
 
 export default function SignInPage() {
   return (
-    <div className=" min-h-screen flex justify-center items-center">
+    <div className="flex justify-center items-center py-20">
       <SignIn />
     </div>
   )

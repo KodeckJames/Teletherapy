@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: 'Teletherapy & Telemedicine',
   description: 'AI Therapy and Professional Medical Care',
-  icons:"/images/teletherapyLogo.png"
+  icons: '/images/teletherapyLogo.png',
 }
 
 export default function RootLayout({
@@ -27,9 +27,9 @@ export default function RootLayout({
 }>) {
   return (
     <ClerkProvider>
-      <html lang="en" suppressHydrationWarning>
+      <html lang="en" suppressHydrationWarning className="h-full">
         <body
-          className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+          className={`${geistSans.variable} ${geistMono.variable} antialiased h-full flex flex-col`}
         >
           <ThemeProvider
             attribute="class"
@@ -37,7 +37,7 @@ export default function RootLayout({
             enableSystem
             disableTransitionOnChange
           >
-            {children}
+            <div className="flex-1 flex flex-col min-h-0">{children}</div>
           </ThemeProvider>
         </body>
       </html>
