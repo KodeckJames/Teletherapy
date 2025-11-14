@@ -20,7 +20,7 @@ import {
   User,
 } from 'lucide-react'
 import { useTheme } from 'next-themes'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
 
 type AppointmentType = {
@@ -123,7 +123,7 @@ const getAvailableTimes = (
   return timeSlots.filter((t) => !bookedTimes.includes(t))
 }
 
-export default function AppointmentsPage() {
+function AppointmentsContent() {
   const [appointments, setAppointments] = useState(initialAppointments)
   const [selectedDate, setSelectedDate] = useState(
     new Date().toISOString().split('T')[0]
@@ -547,5 +547,26 @@ export default function AppointmentsPage() {
         </div>
       </div>
     </div>
+  )
+}
+
+export default function AppointmentsPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen space-y-6 p-2 sm:p-4 md:p-6">
+          <div className="space-y-2">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
+              Appointments
+            </h1>
+            <p className="text-sm sm:text-base text-muted-foreground">
+              Loading...
+            </p>
+          </div>
+        </div>
+      }
+    >
+      <AppointmentsContent />
+    </Suspense>
   )
 }
