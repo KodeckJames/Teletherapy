@@ -81,18 +81,17 @@ export default function Mwangi() {
         <MinimalCardDescription>
           Mwangi is a calm, compassionate guide who helps you navigate feelings of sadness, low energy, and hopelessness. He offers gentle encouragement, practical self-care tips, and small steps toward emotional healing — reminding you that recovery is possible, one day at a time.
         </MinimalCardDescription>
-        <Link
-          href={'https://dustaggregator.vercel.app/'}
-          target="_blank"
-          rel="noopener noreferrer"
-        ></Link>
-        <Button
-          onClick={joinConversation}
-          disabled={isLoading}
-          className=" cursor-pointer"
-        >
-          {isLoading ? <LoaderOne /> : 'Meet'}
-        </Button>
+        
+        <div className=' flex justify-between'>
+          <Button
+            onClick={joinConversation}
+            disabled={isLoading}
+            className=" cursor-pointer"
+          >
+            {isLoading ? <LoaderOne /> : 'Meet'}
+          </Button>
+          <Link href={'/home/vr'}><Button>Open VR</Button></Link>
+        </div>
       </MinimalCard>
     </>
   )

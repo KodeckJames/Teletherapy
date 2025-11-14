@@ -10,6 +10,7 @@ import { ShineBorder } from '@/components/ui/shine-border'
 import Image from 'next/image'
 import { useState } from 'react'
 import { monica_persona_id, monica_replica_id } from '../AIxterConstants'
+import Link from 'next/link'
 
 const createConversation = async () => {
   const url = '/api/tavusConvo'
@@ -86,13 +87,16 @@ export default function Monica() {
           of balance and control.
         </MinimalCardDescription>
 
-        <Button
-          onClick={joinConversation}
-          disabled={isLoading}
-          className=" cursor-pointer"
-        >
-          {isLoading ? <LoaderOne /> : 'Meet'}
-        </Button>
+        <div className=' flex justify-between'>
+          <Button
+            onClick={joinConversation}
+            disabled={isLoading}
+            className=" cursor-pointer"
+          >
+            {isLoading ? <LoaderOne /> : 'Meet'}
+          </Button>
+          <Link href={'/home/vr'}><Button>Open VR</Button></Link>
+        </div>
       </MinimalCard>
     </>
   )

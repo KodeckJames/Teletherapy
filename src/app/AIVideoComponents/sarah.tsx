@@ -10,6 +10,7 @@ import {
 import Image from 'next/image'
 import { ShineBorder } from '@/components/ui/shine-border'
 import { sarah_persona_id, sarah_replica_id } from '../AIxterConstants'
+import Link from 'next/link'
 
 const createConversation = async () => {
   const url = '/api/tavusConvo'
@@ -84,13 +85,16 @@ export default function Sarah() {
           mechanisms.
         </MinimalCardDescription>
         
-        <Button
-          onClick={joinConversation}
-          disabled={isLoading}
-          className=" cursor-pointer"
-        >
-          {isLoading ? <LoaderOne /> : 'Meet'}
-        </Button>
+        <div className=' flex justify-between'>
+          <Button
+            onClick={joinConversation}
+            disabled={isLoading}
+            className=" cursor-pointer"
+          >
+            {isLoading ? <LoaderOne /> : 'Meet'}
+          </Button>
+          <Link href={'/home/vr'}><Button>Open VR</Button></Link>
+        </div>
       </MinimalCard>
     </>
   )
