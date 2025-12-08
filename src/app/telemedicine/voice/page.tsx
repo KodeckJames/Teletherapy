@@ -294,7 +294,7 @@ export default function VoiceConsultation() {
                     <div className="flex justify-end">
                       <div className="bg-green-100 dark:bg-green-900 rounded-lg p-3 max-w-[80%]">
                         <p className="text-sm">
-                          I&apos;m doing okay, just concerned about these symptoms
+                          I&apos;m doing okay, just concerned about these symptoms.
                         </p>
                         <span className="text-xs text-gray-500">
                           You • Just now

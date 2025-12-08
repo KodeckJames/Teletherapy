@@ -1,62 +1,99 @@
 'use client'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { MagicCard } from '@/components/ui/magic-card'
-import { Calendar, Clock, MessageCircle, Phone, Video, AlertCircle, User } from 'lucide-react'
+import {
+  Calendar,
+  Clock,
+  MessageCircle,
+  Phone,
+  Video,
+  AlertCircle,
+  User,
+} from 'lucide-react'
 import { useTheme } from 'next-themes'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
-const initialAppointments = [
+
+type AppointmentType = {
+  id: number
+  doctorId: number
+  doctorName: string
+  specialty: string
+  date: string
+  time: string
+  type: string
+  status: string
+  duration: string
+  icon: React.ComponentType<{ className?: string }>
+}
+
+const initialAppointments: AppointmentType[] = [
   {
     id: 1,
     doctorId: 1,
-    doctorName: "Dr. Sarah Moraa",
-    specialty: "General Practitioner",
-    date: "2025-11-20",
-    time: "10:00 AM",
-    type: "Video Consultation",
-    status: "confirmed",
-    duration: "30 min",
-    icon: Video
+    doctorName: 'Dr. Sarah Moraa',
+    specialty: 'General Practitioner',
+    date: '2025-11-20',
+    time: '10:00 AM',
+    type: 'Video Consultation',
+    status: 'confirmed',
+    duration: '30 min',
+    icon: Video,
   },
   {
     id: 2,
     doctorId: 2,
-    doctorName: "Dr. Michael Otieno",
-    specialty: "Cardiologist",
-    date: "2025-11-21",
-    time: "2:30 PM",
-    type: "Voice Call",
-    status: "pending",
-    duration: "45 min",
-    icon: Phone
+    doctorName: 'Dr. Michael Otieno',
+    specialty: 'Cardiologist',
+    date: '2025-11-21',
+    time: '2:30 PM',
+    type: 'Voice Call',
+    status: 'pending',
+    duration: '45 min',
+    icon: Phone,
   },
   {
     id: 3,
     doctorId: 3,
-    doctorName: "Dr. Ann Mwangi",
-    specialty: "Pediatrician",
-    date: "2025-11-19",
-    time: "11:15 AM",
-    type: "Chat Consultation",
-    status: "completed",
-    duration: "20 min",
-    icon: MessageCircle
-  }
+    doctorName: 'Dr. Ann Mwangi',
+    specialty: 'Pediatrician',
+    date: '2025-11-19',
+    time: '11:15 AM',
+    type: 'Chat Consultation',
+    status: 'completed',
+    duration: '20 min',
+    icon: MessageCircle,
+  },
 ]
 
 const doctors = [
-  { id: 1, name: "Dr. Sarah Moraa", specialty: "General Practitioner" },
-  { id: 2, name: "Dr. Michael Otieno", specialty: "Cardiologist" },
-  { id: 3, name: "Dr. Ann Mwangi", specialty: "Pediatrician" }
+  { id: 1, name: 'Dr. Sarah Moraa', specialty: 'General Practitioner' },
+  { id: 2, name: 'Dr. Michael Otieno', specialty: 'Cardiologist' },
+  { id: 3, name: 'Dr. Ann Mwangi', specialty: 'Pediatrician' },
 ]
 
-
 const timeSlots = [
-  '9:00 AM', '9:30 AM', '10:00 AM', '10:30 AM', '11:00 AM', '11:30 AM',
-  '2:00 PM', '2:30 PM', '3:00 PM', '3:30 PM', '4:00 PM', '4:30 PM'
+  '9:00 AM',
+  '9:30 AM',
+  '10:00 AM',
+  '10:30 AM',
+  '11:00 AM',
+  '11:30 AM',
+  '2:00 PM',
+  '2:30 PM',
+  '3:00 PM',
+  '3:30 PM',
+  '4:00 PM',
+  '4:30 PM',
 ]
 
 const getIcon = (type: string) => {
@@ -72,16 +109,25 @@ const getBaseType = (fullType: string) => {
   return 'Video'
 }
 
-const getAvailableTimes = (date: string, doctorId: number, excludeId: number | null = null, appointments: any[]) => {
+const getAvailableTimes = (
+  date: string,
+  doctorId: number,
+  excludeId: number | null = null,
+  appointments: AppointmentType[]
+) => {
   const bookedTimes = appointments
-    .filter(a => a.doctorId === doctorId && a.date === date && a.id !== excludeId)
-    .map(a => a.time)
-  return timeSlots.filter(t => !bookedTimes.includes(t))
+    .filter(
+      (a) => a.doctorId === doctorId && a.date === date && a.id !== excludeId
+    )
+    .map((a) => a.time)
+  return timeSlots.filter((t) => !bookedTimes.includes(t))
 }
 
-export default function AppointmentsPage() {
+function AppointmentsContent() {
   const [appointments, setAppointments] = useState(initialAppointments)
-  const [selectedDate, setSelectedDate] = useState(new Date().toISOString().split('T')[0])
+  const [selectedDate, setSelectedDate] = useState(
+    new Date().toISOString().split('T')[0]
+  )
   const [selectedTime, setSelectedTime] = useState('')
   const [selectedType, setSelectedType] = useState('Video')
   const [selectedDoctorId, setSelectedDoctorId] = useState(1)
@@ -95,22 +141,33 @@ export default function AppointmentsPage() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'confirmed': return 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300'
-      case 'pending': return 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300'
-      case 'completed': return 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300'
-      case 'ongoing': return 'bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-300'
-      case 'cancelled': return 'bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-300'
-      default: return 'bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-300'
+      case 'confirmed':
+        return 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300'
+      case 'pending':
+        return 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300'
+      case 'completed':
+        return 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300'
+      case 'ongoing':
+        return 'bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-300'
+      case 'cancelled':
+        return 'bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-300'
+      default:
+        return 'bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-300'
     }
   }
 
-  const availableTimes = getAvailableTimes(selectedDate, selectedDoctorId, editingId, appointments)
+  const availableTimes = getAvailableTimes(
+    selectedDate,
+    selectedDoctorId,
+    editingId,
+    appointments
+  )
 
   useEffect(() => {
     const doctorIdParam = searchParams.get('doctorId')
     if (doctorIdParam) {
       const parsedId = parseInt(doctorIdParam)
-      if (!isNaN(parsedId) && doctors.find(d => d.id === parsedId)) {
+      if (!isNaN(parsedId) && doctors.find((d) => d.id === parsedId)) {
         setSelectedDoctorId(parsedId)
         setEditingId(null)
         setSelectedDate(today)
@@ -119,7 +176,7 @@ export default function AppointmentsPage() {
         setError('')
       }
     }
-  }, [searchParams])
+  }, [searchParams, today])
 
   const validateAppointment = () => {
     if (!selectedDoctorId) {
@@ -153,16 +210,16 @@ export default function AppointmentsPage() {
     setError('')
 
     // Simulate async operation
-    await new Promise(resolve => setTimeout(resolve, 1000))
+    await new Promise((resolve) => setTimeout(resolve, 1000))
 
-    const selectedDoctor = doctors.find(d => d.id === selectedDoctorId)
+    const selectedDoctor = doctors.find((d) => d.id === selectedDoctorId)
     if (!selectedDoctor) return
 
     const newType = `${selectedType} Consultation`
 
     if (editingId) {
-      setAppointments(prev =>
-        prev.map(a =>
+      setAppointments((prev) =>
+        prev.map((a) =>
           a.id === editingId
             ? {
                 ...a,
@@ -172,7 +229,7 @@ export default function AppointmentsPage() {
                 date: selectedDate,
                 time: selectedTime,
                 type: newType,
-                icon: getIcon(newType)
+                icon: getIcon(newType),
               }
             : a
         )
@@ -190,9 +247,9 @@ export default function AppointmentsPage() {
         type: newType,
         status: 'pending',
         duration: '30 min',
-        icon: getIcon(newType)
+        icon: getIcon(newType),
       }
-      setAppointments(prev => [...prev, newAppt])
+      setAppointments((prev) => [...prev, newAppt])
       setSelectedTime('')
       setSelectedType('Video')
       setSelectedDate(today)
@@ -204,14 +261,14 @@ export default function AppointmentsPage() {
 
   const handleCancel = async (id: number) => {
     setIsLoading(true)
-    await new Promise(resolve => setTimeout(resolve, 500))
-    setAppointments(prev => prev.filter(a => a.id !== id))
+    await new Promise((resolve) => setTimeout(resolve, 500))
+    setAppointments((prev) => prev.filter((a) => a.id !== id))
     setFeedback('Appointment cancelled')
     setTimeout(() => setFeedback(''), 3000)
     setIsLoading(false)
   }
 
-  const handleReschedule = (appointment: any) => {
+  const handleReschedule = (appointment: AppointmentType) => {
     setSelectedDate(appointment.date)
     setSelectedTime(appointment.time)
     setSelectedType(getBaseType(appointment.type))
@@ -232,13 +289,17 @@ export default function AppointmentsPage() {
     setSelectedTime('')
   }, [selectedDate, selectedDoctorId])
 
-  const selectedDoctor = doctors.find(d => d.id === selectedDoctorId)
+  const selectedDoctor = doctors.find((d) => d.id === selectedDoctorId)
 
   return (
     <div className="min-h-screen space-y-6 p-2 sm:p-4 md:p-6">
       <div className="space-y-2">
-        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">Appointments</h1>
-        <p className="text-sm sm:text-base text-muted-foreground">Manage your medical consultations</p>
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
+          Appointments
+        </h1>
+        <p className="text-sm sm:text-base text-muted-foreground">
+          Manage your medical consultations
+        </p>
       </div>
 
       {feedback && (
@@ -250,8 +311,10 @@ export default function AppointmentsPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
         {/* Upcoming Appointments */}
         <div className="lg:col-span-2 space-y-4">
-          <h2 className="text-xl sm:text-2xl font-semibold">Upcoming Appointments</h2>
-          {appointments.map(appointment => (
+          <h2 className="text-xl sm:text-2xl font-semibold">
+            Upcoming Appointments
+          </h2>
+          {appointments.map((appointment) => (
             <MagicCard
               key={appointment.id}
               gradientColor={theme === 'dark' ? '#262626' : '#D9D9D955'}
@@ -261,15 +324,24 @@ export default function AppointmentsPage() {
                 <CardHeader className="pb-3">
                   <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 sm:gap-4">
                     <div className="space-y-1">
-                      <CardTitle className="text-base sm:text-lg leading-tight">{appointment.doctorName}</CardTitle>
-                      <CardDescription className="text-xs sm:text-sm">{appointment.specialty}</CardDescription>
+                      <CardTitle className="text-base sm:text-lg leading-tight">
+                        {appointment.doctorName}
+                      </CardTitle>
+                      <CardDescription className="text-xs sm:text-sm">
+                        {appointment.specialty}
+                      </CardDescription>
                     </div>
-                    <Badge className={`${getStatusColor(appointment.status)} text-xs px-2 py-1 self-start sm:self-end`}>
-                      {appointment.status.charAt(0).toUpperCase() + appointment.status.slice(1)}
+                    <Badge
+                      className={`${getStatusColor(
+                        appointment.status
+                      )} text-xs px-2 py-1 self-start sm:self-end`}
+                    >
+                      {appointment.status.charAt(0).toUpperCase() +
+                        appointment.status.slice(1)}
                     </Badge>
                   </div>
                 </CardHeader>
-                
+
                 <CardContent className="space-y-4 pt-0">
                   <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 sm:gap-4 text-xs sm:text-sm text-muted-foreground">
                     <div className="flex items-center gap-2">
@@ -278,14 +350,16 @@ export default function AppointmentsPage() {
                     </div>
                     <div className="flex items-center gap-2">
                       <Clock className="h-3 w-3 sm:h-4 sm:w-4 flex-shrink-0" />
-                      <span>{appointment.time} • {appointment.duration}</span>
+                      <span>
+                        {appointment.time} • {appointment.duration}
+                      </span>
                     </div>
                     <div className="flex items-center gap-2">
                       <appointment.icon className="h-3 w-3 sm:h-4 sm:w-4 flex-shrink-0" />
                       <span className="truncate">{appointment.type}</span>
                     </div>
                   </div>
-                  
+
                   <div className="flex flex-wrap gap-2">
                     {appointment.status !== 'completed' && (
                       <>
@@ -327,7 +401,9 @@ export default function AppointmentsPage() {
           >
             <Card className="border-0 bg-transparent">
               <CardHeader className="pb-2">
-                <CardTitle className="text-base sm:text-lg">Available Slots</CardTitle>
+                <CardTitle className="text-base sm:text-lg">
+                  Available Slots
+                </CardTitle>
                 <CardDescription className="text-sm">
                   {editingId
                     ? 'Update your appointment details'
@@ -337,30 +413,42 @@ export default function AppointmentsPage() {
               <CardContent className="space-y-4 pt-0">
                 {editingId && selectedDoctor && (
                   <div className="space-y-1 p-3 bg-muted/50 rounded-lg border">
-                    <h3 className="font-medium text-sm">Updating for: {selectedDoctor.name}</h3>
-                    <p className="text-xs text-muted-foreground">{selectedDoctor.specialty}</p>
+                    <h3 className="font-medium text-sm">
+                      Updating for: {selectedDoctor.name}
+                    </h3>
+                    <p className="text-xs text-muted-foreground">
+                      {selectedDoctor.specialty}
+                    </p>
                   </div>
                 )}
                 <div>
-                  <label className="text-sm font-medium mb-2 block">Select Doctor</label>
+                  <label className="text-sm font-medium mb-2 block">
+                    Select Doctor
+                  </label>
                   <div className="space-y-2 max-h-40 overflow-y-auto">
-                    {doctors.map(doctor => (
+                    {doctors.map((doctor) => (
                       <Button
                         key={doctor.id}
-                        variant={selectedDoctorId === doctor.id ? "default" : "outline"}
+                        variant={
+                          selectedDoctorId === doctor.id ? 'default' : 'outline'
+                        }
                         size="sm"
                         onClick={() => setSelectedDoctorId(doctor.id)}
                         className="w-full justify-start h-10"
                       >
                         <User className="h-4 w-4 mr-2 flex-shrink-0" />
                         {doctor.name}
-                        <span className="ml-auto text-xs text-muted-foreground">({doctor.specialty})</span>
+                        <span className="ml-auto text-xs text-muted-foreground">
+                          ({doctor.specialty})
+                        </span>
                       </Button>
                     ))}
                   </div>
                 </div>
                 <div>
-                  <label className="text-sm font-medium mb-2 block">Select Date</label>
+                  <label className="text-sm font-medium mb-2 block">
+                    Select Date
+                  </label>
                   <Input
                     type="date"
                     value={selectedDate}
@@ -372,17 +460,23 @@ export default function AppointmentsPage() {
                     className="h-10"
                   />
                 </div>
-                
+
                 <div>
-                  <label className="text-sm font-medium mb-2 block">Available Times</label>
+                  <label className="text-sm font-medium mb-2 block">
+                    Available Times
+                  </label>
                   {availableTimes.length === 0 ? (
-                    <div className="text-xs text-muted-foreground text-center py-4">No available slots for this date</div>
+                    <div className="text-xs text-muted-foreground text-center py-4">
+                      No available slots for this date
+                    </div>
                   ) : (
                     <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4">
-                      {availableTimes.map(time => (
+                      {availableTimes.map((time) => (
                         <Button
                           key={time}
-                          variant={selectedTime === time ? "default" : "outline"}
+                          variant={
+                            selectedTime === time ? 'default' : 'outline'
+                          }
                           size="sm"
                           onClick={() => {
                             setSelectedTime(time)
@@ -398,16 +492,18 @@ export default function AppointmentsPage() {
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-sm font-medium mb-2 block">Consultation Type</label>
+                  <label className="text-sm font-medium mb-2 block">
+                    Consultation Type
+                  </label>
                   <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                     {[
                       { type: 'Video', icon: Video },
                       { type: 'Voice', icon: Phone },
-                      { type: 'Chat', icon: MessageCircle }
+                      { type: 'Chat', icon: MessageCircle },
                     ].map(({ type, icon: Icon }) => (
                       <Button
                         key={type}
-                        variant={selectedType === type ? "default" : "outline"}
+                        variant={selectedType === type ? 'default' : 'outline'}
                         size="sm"
                         onClick={() => {
                           setSelectedType(type)
@@ -431,10 +527,19 @@ export default function AppointmentsPage() {
 
                 <Button
                   className="w-full h-10"
-                  disabled={isLoading || !selectedTime || !selectedType || availableTimes.length === 0}
+                  disabled={
+                    isLoading ||
+                    !selectedTime ||
+                    !selectedType ||
+                    availableTimes.length === 0
+                  }
                   onClick={handleBookOrUpdate}
                 >
-                  {isLoading ? 'Processing...' : (editingId ? 'Update Appointment' : 'Book Appointment')}
+                  {isLoading
+                    ? 'Processing...'
+                    : editingId
+                    ? 'Update Appointment'
+                    : 'Book Appointment'}
                 </Button>
               </CardContent>
             </Card>
@@ -442,5 +547,26 @@ export default function AppointmentsPage() {
         </div>
       </div>
     </div>
+  )
+}
+
+export default function AppointmentsPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen space-y-6 p-2 sm:p-4 md:p-6">
+          <div className="space-y-2">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
+              Appointments
+            </h1>
+            <p className="text-sm sm:text-base text-muted-foreground">
+              Loading...
+            </p>
+          </div>
+        </div>
+      }
+    >
+      <AppointmentsContent />
+    </Suspense>
   )
 }
